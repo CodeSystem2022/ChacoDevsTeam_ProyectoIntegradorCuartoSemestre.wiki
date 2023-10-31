@@ -1,5 +1,5 @@
 # Product (Producto)
 
 <p align="center">
-    <img width="50%"  <img class="thumb" data-pin-no-hover="true" fetchpriority="high" src="https://img.freepik.com/vector-gratis/bolsas-mascotas-set-comida_24877-51205.jpg" srcset="https://img.freepik.com/vector-gratis/bolsas-mascotas-set-comida_24877-51205.jpg?
+    <img width="50%"  src="https://us.123rf.com/450wm/anutaberg/anutaberg1605/anutaberg160500477/57030646-tienda-de-animales-productos-y-fuentes-del-perro-productos-de-la-tienda-para-el-cuidado-del-perro.jpg?>
 </p>
