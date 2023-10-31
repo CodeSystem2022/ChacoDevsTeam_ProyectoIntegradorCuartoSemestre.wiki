@@ -7,7 +7,7 @@
 
 ### Objetivo: Crear la entidad necesarias para poder abstraer la entidad de un usuario del ecommerce.
 
-#### Entidad: 
+#### Entities: 
 
 La clase Customer representa la entidad de un cliente en el sistema. Contiene información básica sobre un cliente, como su nombre, apellido, dirección, número de celular y dirección de correo electrónico. Además, la clase también registra la fecha y hora de registro del cliente, así como la última fecha y hora de actualización de sus datos.
 
@@ -96,3 +96,58 @@ customerService (ICostumerService): Interfaz del servicio que proporciona operac
 
 Esta clase proporciona un conjunto completo de endpoints para administrar clientes y validar sus credenciales en un sistema de gestión de clientes.
 
+#### Service
+
+##### ICostumerService:
+La interfaz  define los métodos que deben ser implementados para realizar operaciones relacionadas con la entidad Customer. Proporciona una abstracción de los servicios que se pueden realizar en un cliente, como buscar por diferentes atributos, validar credenciales, y operaciones CRUD (crear, leer, actualizar, eliminar).
+
+##### Métodos
+
+- Optional<Customer> findById(long id): Recupera un cliente por su ID.
+- List<Customer> findAll(): Recupera todos los clientes.
+- Customer get(long id) throws BusinessRuleException: Recupera un cliente por su ID, lanzando una excepción de regla de negocio si el cliente no existe.
+- Customer getByNombre(String nombre) throws BusinessRuleException: Recupera un cliente por su nombre, lanzando una excepción de regla de negocio si el - cliente no existe.
+- Customer getByApellido(String apellido) throws BusinessRuleException: Recupera un cliente por su apellido, lanzando una excepción de regla de negocio si el cliente no existe.
+- Customer getByEmail(String email) throws BusinessRuleException: Recupera un cliente por su dirección de correo electrónico, lanzando una excepción de regla de negocio si el cliente no existe.
+- Customer put(long id, Customer input) throws BusinessRuleException: Actualiza un cliente existente, lanzando una excepción de regla de negocio si el cliente no existe.
+- Customer post(Customer input): Crea un nuevo cliente.
+- Optional<Customer> validarCredenciales(String correo, String nombre, String contraseña) throws BusinessRuleException: Valida las credenciales del - cliente (correo o nombre y contraseña) y devuelve un cliente si las credenciales son válidas.
+- void delete(Long id) throws BusinessRuleException: Elimina un cliente por su ID, lanzando una excepción de regla de negocio si el cliente no existe.
+
+#### Clase CostumerServiceImpl (Implementación de ICostumerService)
+
+##### Descripción
+
+La clase CostumerServiceImpl implementa la interfaz ICostumerService proporcionando lógica concreta para las operaciones definidas en la interfaz. Esta clase interactúa con la base de datos a través del repositorio CustomerRepository para llevar a cabo las operaciones CRUD y las validaciones necesarias.
+
+##### Atributos
+
+- customerRepository (CustomerRepository): Repositorio que permite la interacción con la base de datos para la entidad Customer.
+- passwordEncoder (BCryptPasswordEncoder): Codificador de contraseñas de Spring Security utilizado para validar las contraseñas almacenadas en la base de datos.
+
+##### Métodos
+
+- findById(long id): Implementación del método findById de la interfaz. Utiliza el repositorio para encontrar un cliente por su ID.
+- findAll(): Implementación del método findAll de la interfaz. Utiliza el repositorio para recuperar todos los clientes.
+- get(long id) throws BusinessRuleException: Implementación del método get de la interfaz. Recupera un cliente por su ID y lanza una excepción si no se encuentra.
+- getByNombre(String nombre) throws BusinessRuleException: Implementación del método getByNombre de la interfaz. Recupera un cliente por su nombre y lanza una excepción si no se encuentra.
+- getByApellido(String apellido) throws BusinessRuleException: Implementación del método getByApellido de la interfaz. Recupera un cliente por su apellido y lanza una excepción si no se encuentra.
+- getByEmail(String email) throws BusinessRuleException: Implementación del método getByEmail de la interfaz. Recupera un cliente por su dirección de correo electrónico y lanza una excepción si no se encuentra.
+- put(long id, Customer input) throws BusinessRuleException: Implementación del método put de la interfaz. Actualiza un cliente existente y lanza una excepción si no se encuentra.
+- post(Customer input): Implementación del método post de la interfaz. Crea un nuevo cliente.
+- validarCredenciales(String correo, String nombre, String contraseña) throws BusinessRuleException: Implementación del método validarCredenciales de la interfaz. Valida las credenciales del cliente y lanza una excepción si no son válidas.
+- delete(Long id) throws BusinessRuleException: Implementación del método delete de la interfaz. Elimina un cliente por su ID y lanza una excepción si no se encuentra.
+
+##### Excepciones
+
+- BusinessRuleException: Excepción personalizada que se lanza en caso de errores en las reglas del negocio, como datos faltantes o credenciales incorrectas.
+
+##### Anotaciones
+
+- @Autowired: Anotación de Spring que permite la inyección automática de dependencias en el atributo customerRepository.
+Respuestas HTTP
+- 200 OK: Se utiliza para respuestas exitosas a las solicitudes GET, PUT y POST. Devuelve el cuerpo de la respuesta con los datos solicitados o modificados.
+- 201 Created: Se utiliza para respuestas exitosas a las solicitudes POST. Devuelve el cuerpo de la respuesta con los datos del nuevo cliente creado.
+- 404 Not Found: Se utiliza cuando se solicita un recurso que no existe en la base de datos.
+- 412 Precondition Failed: Se utiliza cuando no se cumplen las condiciones previas para realizar una operación, como cuando se intenta actualizar o eliminar un cliente que no existe.
+- 500 Internal Server Error: Se utiliza para errores internos del servidor que no están relacionados con las solicitudes del cliente.
