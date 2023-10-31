@@ -172,3 +172,47 @@ La clase CustomerRepository es una interfaz de repositorio de Spring Data JPA qu
 
 JpaRepository<Customer, Long>: Interfaz que extiende PagingAndSortingRepository e CrudRepository. Proporciona métodos genéricos para realizar operaciones CRUD en la entidad Customer y métodos adicionales para paginación y ordenación si es necesario.
 Esta interfaz de repositorio proporciona una capa de abstracción sobre la base de datos para realizar operaciones de consulta en la entidad Customer de manera sencilla y eficiente, utilizando consultas personalizadas y métodos heredados de Spring Data JPA.
+
+#### Exception Handler
+
+##### Clase ApiExceptionHandler
+
+##### Descripción
+
+La clase ApiExceptionHandler es un controlador de manejo de excepciones (@RestControllerAdvice) que se encarga de manejar las excepciones lanzadas durante las operaciones en la API. Proporciona métodos para manejar excepciones específicas y transformarlas en respuestas HTTP estandarizadas con códigos de estado y mensajes descriptivos.
+
+##### Métodos
+
+- handleUnknownHostExceptionException(UnknownHostException ex): Método que maneja la excepción UnknownHostException cuando se produce un error de conexión. Crea una respuesta estandarizada con un mensaje de error y un código de estado 206 Partial Content.
+- handleBussinesRuleException(BusinessRuleException ex): Método que maneja la excepción BusinessRuleException. Crea una respuesta estandarizada con un mensaje de error, un código de estado 404 Not Found y un código específico de error.
+- handleDataIntegrityViolationException(DataIntegrityViolationException ex): Método que maneja la excepción DataIntegrityViolationException cuando se viola la integridad de datos. Crea una respuesta estandarizada con un mensaje de error y un código de estado 400 Bad Request.
+
+##### Anotaciones
+
+- @RestControllerAdvice: Indica que la clase es un controlador de manejo de excepciones que se aplica a todos los controladores de la aplicación.
+
+##### Respuestas HTTP
+
+- 206 Partial Content: Se utiliza cuando la solicitud del cliente está parcialmente cumplida. En este caso, puede deberse a un error de conexión.
+- 404 Not Found: Se utiliza cuando se solicita un recurso que no existe en la API.
+- 400 Bad Request: Se utiliza cuando hay errores en la solicitud del cliente, como datos inválidos.
+
+#### Clase BusinessRuleException
+
+##### Descripción
+
+La clase BusinessRuleException es una excepción personalizada que representa errores relacionados con reglas de negocio en la aplicación. Permite especificar un código de error, un mensaje descriptivo y un código de estado HTTP que se enviará al cliente en caso de esta excepción.
+
+##### Atributos
+- id (long): Identificador asociado con la excepción (opcional).
+- code (String): Código de error que identifica la naturaleza del problema.
+- httpStatus (HttpStatus): Código de estado HTTP que se enviará al cliente en la respuesta.
+
+##### Métodos
+- BusinessRuleException(long id, String code, String message, HttpStatus httpStatus): Constructor que permite inicializar la excepción con un ID, un código de error, un mensaje descriptivo y un código de estado HTTP.
+- BusinessRuleException(String code, String message, HttpStatus httpStatus): Constructor que permite inicializar la excepción con un código de error, un mensaje descriptivo y un código de estado HTTP.
+- getId(): long: Método que devuelve el ID asociado con la excepción.
+- getCode(): String: Método que devuelve el código de error de la excepción.
+- getHttpStatus(): HttpStatus: Método que devuelve el código de estado HTTP de la excepción.
+
+Esta clase proporciona una forma estructurada de manejar errores específicos de negocio en la aplicación, permitiendo una mejor comunicación entre el servidor y el cliente en situaciones donde las reglas de negocio no se cumplen.
