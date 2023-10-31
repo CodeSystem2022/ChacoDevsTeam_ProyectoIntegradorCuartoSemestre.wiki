@@ -118,3 +118,23 @@ Configura el servidor para apuntar a tu repositorio de configuración externo (p
 
         defaultZone: ${EUREKA_SERVER:http://localhost:8761/eureka}
 
+
+## Acceso a las Configuraciones 
+
+Después de configurar el servidor, las aplicaciones pueden acceder a sus configuraciones utilizando la siguiente URL:
+
+- Production: http://localhost:8888/config-client/production
+- Development: http://localhost:8888/config-client/development
+- Testing: http://localhost:8888/config-client/testing
+
+## Ventajas de Spring Cloud Config Server
+
+- Centralización de la Configuración: Todas las configuraciones de las aplicaciones se encuentran en un solo lugar, lo que facilita la gestión y la coherencia.
+
+- Gestión de Versiones: Puedes gestionar las versiones de las configuraciones utilizando herramientas de control de versiones como Git, lo que permite un control preciso sobre los cambios de configuración.
+
+- Recarga Dinámica: Las aplicaciones pueden recuperar la configuración en tiempo de ejecución sin necesidad de reiniciar, lo que permite la recarga dinámica de la configuración.
+
+- Seguridad: Spring Cloud Config Server permite la seguridad a nivel de endpoint y la autenticación basada en OAuth2 para proteger las configuraciones sensibles.
+
+- Perfiles y Entornos: Puedes organizar las configuraciones por perfiles y entornos, lo que facilita la gestión de diferentes configuraciones para diferentes situaciones.
