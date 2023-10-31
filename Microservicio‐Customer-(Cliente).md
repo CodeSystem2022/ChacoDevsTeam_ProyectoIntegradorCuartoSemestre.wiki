@@ -151,3 +151,24 @@ Respuestas HTTP
 - 404 Not Found: Se utiliza cuando se solicita un recurso que no existe en la base de datos.
 - 412 Precondition Failed: Se utiliza cuando no se cumplen las condiciones previas para realizar una operación, como cuando se intenta actualizar o eliminar un cliente que no existe.
 - 500 Internal Server Error: Se utiliza para errores internos del servidor que no están relacionados con las solicitudes del cliente.
+
+#### Clase CustomerRepository
+
+##### Descripción
+
+La clase CustomerRepository es una interfaz de repositorio de Spring Data JPA que define métodos para realizar operaciones de consulta en la entidad Customer. Proporciona métodos para buscar clientes por su nombre, apellido y dirección de correo electrónico. Esta interfaz extiende JpaRepository, lo que significa que hereda métodos para realizar operaciones CRUD básicas en la entidad Customer, como guardar, eliminar y recuperar registros.
+
+##### Métodos
+- findByNombre(String nombre): Método que realiza una consulta personalizada para encontrar un cliente por su nombre. Utiliza una consulta JPQL (Java Persistence Query Language) para buscar un cliente en función de su nombre.
+- findByApellido(String apellido): Método que realiza una consulta personalizada para encontrar un cliente por su apellido. Utiliza una consulta JPQL para buscar un cliente en función de su apellido.
+- findByEmail(String email): Método que realiza una consulta personalizada para encontrar un cliente por su dirección de correo electrónico. Utiliza una consulta JPQL para buscar un cliente en función de su dirección de correo electrónico.
+
+##### Anotaciones
+- @Query("SELECT c FROM Customer c WHERE c.nombre = ?1"): Anotación que especifica una consulta JPQL para el método findByNombre. La consulta busca un cliente cuyo nombre coincida con el parámetro proporcionado.
+- @Query("SELECT c FROM Customer c WHERE c.apellido = ?1"): Anotación que especifica una consulta JPQL para el método findByApellido. La consulta busca un cliente cuyo apellido coincida con el parámetro proporcionado.
+- @Query("SELECT c FROM Customer c WHERE c.email = ?1"): Anotación que especifica una consulta JPQL para el método findByEmail. La consulta busca un cliente cuya dirección de correo electrónico coincida con el parámetro proporcionado.
+
+##### Herencia
+
+JpaRepository<Customer, Long>: Interfaz que extiende PagingAndSortingRepository e CrudRepository. Proporciona métodos genéricos para realizar operaciones CRUD en la entidad Customer y métodos adicionales para paginación y ordenación si es necesario.
+Esta interfaz de repositorio proporciona una capa de abstracción sobre la base de datos para realizar operaciones de consulta en la entidad Customer de manera sencilla y eficiente, utilizando consultas personalizadas y métodos heredados de Spring Data JPA.
