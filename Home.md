@@ -18,7 +18,7 @@ _Un microservicio es un enfoque arquitectónico para el desarrollo de software d
 
 ### Infraestructura
 
-#### 1. [Admin server (administration)]()
+#### 1. [Admin server (administration)](https://github.com/CodeSystem2022/ChacoDevsTeam_ProyectoIntegradorCuartoSemestre/wiki/Microservicio%E2%80%90Admin-Server-(Administration))
 #### 2. [Config server (configuration)](https://github.com/CodeSystem2022/ChacoDevsTeam_ProyectoIntegradorCuartoSemestre/wiki/Microservicio%E2%80%90Config-Server-(Configuration))
 #### 3. [Eureka Discovery (registry discovery)](https://github.com/CodeSystem2022/ChacoDevsTeam_ProyectoIntegradorCuartoSemestre/wiki/Microservicio%E2%80%90Eureka-Discovery)
 
