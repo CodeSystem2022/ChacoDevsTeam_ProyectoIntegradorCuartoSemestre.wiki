@@ -17,7 +17,7 @@
 
 
 
-##### Anotaciones y Librerías
+##### Anotaciones y Librerías #
 
 - @Entity: Indica que la clase es una entidad JPA y está mapeada a una tabla en la base de datos.
 - @Data: Anotación de Lombok que genera automáticamente los métodos toString(), hashCode(), equals(), getters y setters para los atributos de la clase.
@@ -28,23 +28,16 @@
 - @GeneratedValue: Especifica la estrategia de generación de valores para la clave primaria (en este caso, AUTO, lo que significa que se generan 
   automáticamente).
 
-##### BCryptPasswordEncoder: 
-
-Clase proporcionada por Spring Security para realizar el hash de las contraseñas de forma segura.
-Esta clase representa un modelo de datos para los clientes en una aplicación y está diseñada para ser utilizada en un contexto de persistencia de datos, generalmente en una base de datos relacional.
-
 #### Controller:
 
-La clase CustomerRestController es un controlador de Spring que maneja las solicitudes HTTP relacionadas con las operaciones de clientes en el sistema. Este controlador proporciona endpoints para crear, leer, actualizar y eliminar clientes, así como para validar credenciales de usuario.
+La clase ProductRestController 
 
-##### Anotaciones y Librerías:
+##### Anotaciones y Librerías: #
 
 - @RestController: Indica que la clase es un controlador de Spring y que responde a solicitudes RESTful.
 - @CrossOrigin: Permite solicitudes de origen cruzado desde el dominio http://localhost:3000.
 - @Autowired: Anotación de Spring que permite la inyección de dependencias automáticamente.
 - @GetMapping, @PostMapping, @PutMapping, @DeleteMapping: Anotaciones que mapean las solicitudes HTTP GET, POST, PUT y DELETE a métodos específicos en el controlador.
-
-- ResponseEntity: Representa toda la respuesta HTTP: código de estado, encabezados y cuerpo de la respuesta.
 
 ##### Atributos:
 
@@ -107,10 +100,9 @@ La interfaz  define los métodos que deben ser implementados para realizar opera
 
 La clase CostumerServiceImpl implementa la interfaz ICostumerService proporcionando lógica concreta para las operaciones definidas en la interfaz. Esta clase interactúa con la base de datos a través del repositorio CustomerRepository para llevar a cabo las operaciones CRUD y las validaciones necesarias.
 
-##### Atributos
+##### Atributos #
 
-- customerRepository (CustomerRepository): Repositorio que permite la interacción con la base de datos para la entidad Customer.
-- passwordEncoder (BCryptPasswordEncoder): Codificador de contraseñas de Spring Security utilizado para validar las contraseñas almacenadas en la base de datos.
+- ProductRepository (ProductRepository): Repositorio que permite la interacción con la base de datos para la entidad Product.
 
 ##### Métodos
 
@@ -141,30 +133,32 @@ Respuestas HTTP
 
 #### Clase CustomerRepository
 
-##### Descripción
+##### Descripción #
 
-La clase CustomerRepository es una interfaz de repositorio de Spring Data JPA que define métodos para realizar operaciones de consulta en la entidad Customer. Proporciona métodos para buscar clientes por su nombre, apellido y dirección de correo electrónico. Esta interfaz extiende JpaRepository, lo que significa que hereda métodos para realizar operaciones CRUD básicas en la entidad Customer, como guardar, eliminar y recuperar registros.
+La clase ProductRepository es una interfaz de repositorio de Spring Data JPA que define métodos para realizar operaciones de consulta en la entidad Product. Proporciona métodos para buscar productos por su nombre, id, tipo, especie y nombre del producto . Esta interfaz extiende JpaRepository, lo que significa que hereda métodos para realizar operaciones CRUD básicas en la entidad Product, como guardar, eliminar y recuperar registros.
 
 ##### Métodos
 - findByNombre(String nombre): Método que realiza una consulta personalizada para encontrar un cliente por su nombre. Utiliza una consulta JPQL (Java Persistence Query Language) para buscar un cliente en función de su nombre.
 - findByApellido(String apellido): Método que realiza una consulta personalizada para encontrar un cliente por su apellido. Utiliza una consulta JPQL para buscar un cliente en función de su apellido.
 - findByEmail(String email): Método que realiza una consulta personalizada para encontrar un cliente por su dirección de correo electrónico. Utiliza una consulta JPQL para buscar un cliente en función de su dirección de correo electrónico.
 
-##### Anotaciones
-- @Query("SELECT c FROM Customer c WHERE c.nombre = ?1"): Anotación que especifica una consulta JPQL para el método findByNombre. La consulta busca un cliente cuyo nombre coincida con el parámetro proporcionado.
-- @Query("SELECT c FROM Customer c WHERE c.apellido = ?1"): Anotación que especifica una consulta JPQL para el método findByApellido. La consulta busca un cliente cuyo apellido coincida con el parámetro proporcionado.
-- @Query("SELECT c FROM Customer c WHERE c.email = ?1"): Anotación que especifica una consulta JPQL para el método findByEmail. La consulta busca un cliente cuya dirección de correo electrónico coincida con el parámetro proporcionado.
+##### Anotaciones #
+-  @Query("SELECT c FROM Product c WHERE c.nombre = ?1"): Anotación que especifica una consulta JPQL para el método findByNombre. La consulta busca un producto cuyo nombre coincida con el parámetro proporcionado.
+-  @Query("SELECT stock FROM Product c WHERE c.id = ?1"): Anotación que especifica una consulta JPQL para el método findStockById. La consulta busca un producto cuyo id coincida con el parámetro proporcionado.
+-  @Query("SELECT c FROM Product c WHERE c.tipo = ?1"): Anotación que especifica una consulta JPQL para el método findProductByTipo. La consulta busca un oproducto cuya dirección de tipo coincida con el parámetro proporcionado.
+-  @Query("SELECT c FROM Product c WHERE c.especie = ?1"): Anotación que especifica una consulta JPQL para el método findProductByEspecie. La consulta busca un producto cuya especie coincida con el parámetro proporcionado.
+-  @Query("SELECT c FROM Product c WHERE c.nombre LIKE %?1%"): Anotación que especifica una consulta JPQL para el método findAnyProductByNombre. La consulta busca un producto cuya marca coincida con el parámetro proporcionado.
 
-##### Herencia
+##### Herencia #
 
-JpaRepository<Customer, Long>: Interfaz que extiende PagingAndSortingRepository e CrudRepository. Proporciona métodos genéricos para realizar operaciones CRUD en la entidad Customer y métodos adicionales para paginación y ordenación si es necesario.
-Esta interfaz de repositorio proporciona una capa de abstracción sobre la base de datos para realizar operaciones de consulta en la entidad Customer de manera sencilla y eficiente, utilizando consultas personalizadas y métodos heredados de Spring Data JPA.
+JpaRepository<Product, Long>: Interfaz que extiende PagingAndSortingRepository e CrudRepository. Proporciona métodos genéricos para realizar operaciones CRUD en la entidad Product y métodos adicionales para paginación y ordenación si es necesario.
+Esta interfaz de repositorio proporciona una capa de abstracción sobre la base de datos para realizar operaciones de consulta en la entidad Product de manera sencilla y eficiente, utilizando consultas personalizadas y métodos heredados de Spring Data JPA.
 
 #### Exception Handler
 
 ##### Clase ApiExceptionHandler
 
-##### Descripción
+##### Descripción #
 
 La clase ApiExceptionHandler es un controlador de manejo de excepciones (@RestControllerAdvice) que se encarga de manejar las excepciones lanzadas durante las operaciones en la API. Proporciona métodos para manejar excepciones específicas y transformarlas en respuestas HTTP estandarizadas con códigos de estado y mensajes descriptivos.
 
