@@ -17,11 +17,6 @@
 
 ##### Atributos:
 
-
-##### Métodos
-
-
-
 ##### Anotaciones y Librerías #
 
 - @Entity: Indica que la clase es una entidad JPA y está mapeada a una tabla en la base de datos.
@@ -48,27 +43,6 @@ La clase ProductRestController
 
 customerService (ICostumerService): Interfaz del servicio que proporciona operaciones relacionadas con los clientes. Se inyecta automáticamente en el controlador.
 
-##### Métodos
-
-- findAll() (GET): Método que maneja las solicitudes GET en /customer/listarClientes. Retorna una lista de todos los clientes en la base de datos.
-- get(long id) (GET): Método que maneja las solicitudes GET en /customer/buscarId/{id}. Retorna un cliente específico según el ID proporcionado.
-- getByNombre(String nombre) (GET): Método que maneja las solicitudes GET en /customer/buscarNombre/{nombre}. Retorna un cliente por su nombre.
-- getByApellido(String apellido) (GET): Método que maneja las solicitudes GET en /customer/buscarApellido/{apellido}. Retorna un cliente por su 
- apellido.
-- getByEmail(String email) (GET): Método que maneja las solicitudes GET en /customer/buscarEmail/{email}. Retorna un cliente por su dirección de correo 
- electrónico.
-- put(long id, Customer input) (PUT): Método que maneja las solicitudes PUT en /customer/modificar/{id}. Modifica un cliente existente según el ID 
- proporcionado y los datos del cliente en el cuerpo de la solicitud.
-- post(Customer input) (POST): Método que maneja las solicitudes POST en /customer/nuevoCliente. Crea un nuevo cliente utilizando los datos 
- proporcionados en el cuerpo de la solicitud.
-- validarCredenciales(Credencial credencial) (POST): Método que maneja las solicitudes POST en /customer/validarCredenciales. Valida las credenciales 
- del cliente (correo o nombre y contraseña) y retorna un cliente si las credenciales son válidas.
-- delete(long id) (DELETE): Método que maneja las solicitudes DELETE en /customer/borrar/{id}. Elimina un cliente según el ID proporcionado.
- 
-##### Excepciones
-
-- BusinessRuleException: Excepción personalizada que se lanza en caso de errores en las reglas del negocio, como datos faltantes o credenciales incorrectas.
-
 ##### Respuestas HTTP
 
 - 200 OK: Se utiliza para respuestas exitosas a las solicitudes GET y PUT. Devuelve el cuerpo de la respuesta con los datos solicitados o modificados.
@@ -86,19 +60,6 @@ Esta clase proporciona un conjunto completo de endpoints para administrar client
 ##### ICostumerService:
 La interfaz  define los métodos que deben ser implementados para realizar operaciones relacionadas con la entidad Customer. Proporciona una abstracción de los servicios que se pueden realizar en un cliente, como buscar por diferentes atributos, validar credenciales, y operaciones CRUD (crear, leer, actualizar, eliminar).
 
-##### Métodos
-
-- Optional<Customer> findById(long id): Recupera un cliente por su ID.
-- List<Customer> findAll(): Recupera todos los clientes.
-- Customer get(long id) throws BusinessRuleException: Recupera un cliente por su ID, lanzando una excepción de regla de negocio si el cliente no existe.
-- Customer getByNombre(String nombre) throws BusinessRuleException: Recupera un cliente por su nombre, lanzando una excepción de regla de negocio si el - cliente no existe.
-- Customer getByApellido(String apellido) throws BusinessRuleException: Recupera un cliente por su apellido, lanzando una excepción de regla de negocio si el cliente no existe.
-- Customer getByEmail(String email) throws BusinessRuleException: Recupera un cliente por su dirección de correo electrónico, lanzando una excepción de regla de negocio si el cliente no existe.
-- Customer put(long id, Customer input) throws BusinessRuleException: Actualiza un cliente existente, lanzando una excepción de regla de negocio si el cliente no existe.
-- Customer post(Customer input): Crea un nuevo cliente.
-- Optional<Customer> validarCredenciales(String correo, String nombre, String contraseña) throws BusinessRuleException: Valida las credenciales del - cliente (correo o nombre y contraseña) y devuelve un cliente si las credenciales son válidas.
-- void delete(Long id) throws BusinessRuleException: Elimina un cliente por su ID, lanzando una excepción de regla de negocio si el cliente no existe.
-
 #### Clase CostumerServiceImpl (Implementación de ICostumerService)
 
 ##### Descripción
@@ -109,24 +70,28 @@ La clase CostumerServiceImpl implementa la interfaz ICostumerService proporciona
 
 - ProductRepository (ProductRepository): Repositorio que permite la interacción con la base de datos para la entidad Product.
 
-##### Métodos
+##### Métodos #
 
 - findById(long id): Implementación del método findById de la interfaz. Utiliza el repositorio para encontrar un cliente por su ID.
-- findAll(): Implementación del método findAll de la interfaz. Utiliza el repositorio para recuperar todos los clientes.
-- get(long id) throws BusinessRuleException: Implementación del método get de la interfaz. Recupera un cliente por su ID y lanza una excepción si no se encuentra.
-- getByNombre(String nombre) throws BusinessRuleException: Implementación del método getByNombre de la interfaz. Recupera un cliente por su nombre y lanza una excepción si no se encuentra.
-- getByApellido(String apellido) throws BusinessRuleException: Implementación del método getByApellido de la interfaz. Recupera un cliente por su apellido y lanza una excepción si no se encuentra.
-- getByEmail(String email) throws BusinessRuleException: Implementación del método getByEmail de la interfaz. Recupera un cliente por su dirección de correo electrónico y lanza una excepción si no se encuentra.
-- put(long id, Customer input) throws BusinessRuleException: Implementación del método put de la interfaz. Actualiza un cliente existente y lanza una excepción si no se encuentra.
-- post(Customer input): Implementación del método post de la interfaz. Crea un nuevo cliente.
-- validarCredenciales(String correo, String nombre, String contraseña) throws BusinessRuleException: Implementación del método validarCredenciales de la interfaz. Valida las credenciales del cliente y lanza una excepción si no son válidas.
-- delete(Long id) throws BusinessRuleException: Implementación del método delete de la interfaz. Elimina un cliente por su ID y lanza una excepción si no se encuentra.
+- findAll(): Implementación del método findAll de la interfaz. Utiliza el repositorio para recuperar todos los productos.
+- get(long id) : Implementación del método get de la interfaz. Recupera un cliente por su ID y lanza una excepción si no se encuentra.
+- getByNombre(String nombre): Implementación del método getByNombre de la interfaz. Recupera un producto por su nombre y lanza una excepción si no se encuentra.
+- getProductoByAnyName(String nombre): Implementación del método getProductoByAnyName de la interfaz. Recupera un producto por su nombre y lanza una excepción si no se encuentra.
+- getProductoByTipo(String tipo): Implementación del método getProductoByTipo de la interfaz. Recupera un producto por su tipo y lanza una excepción si no se encuentra.
+- getProductoByEspecie(String tipo): Implementación del método getProductoByEspecie de la interfaz. Recupera un producto por su tipo y lanza una excepción si no se encuentra.
+- put(long id, Product input) throws ProductException: Implementación del método put de la interfaz. Actualiza un producto existente y lanza una excepción si no se encuentra.
+- post(Product input): Implementación del método post de la interfaz. Crea un nuevo Producto.
+- delete(Long id): Implementación del método delete de la interfaz. Elimina un producto por su ID y lanza una excepción si no se encuentra.
+-updateStockProduct(Long productId): Implementación del método updateStockProduct de la interfaz. Actualiza el stock de un producto por su ID y lanza una excepción si no se encuentra.
+-consultarStockProduct(Long productId): Implementación del método consultarStockProduct de la interfaz. Consulta el stock de un producto por su ID y lanza una excepción si no se encuentra.
 
-##### Excepciones
+##### Excepciones #
 
-- BusinessRuleException: Excepción personalizada que se lanza en caso de errores en las reglas del negocio, como datos faltantes o credenciales incorrectas.
+- ProductException: Excepción personalizada que se lanza en caso de errores en las reglas del negocio, como datos faltantes o credenciales incorrectas.
+- ProductNotFoundException: Excepción personalizada que se lanza en caso de no encontrar el producto.
+- InsufficientStockException: Excepción personalizada que se lanza en caso de faltante de stock de algun producto.
 
-##### Anotaciones
+##### Anotaciones ?
 
 - @Autowired: Anotación de Spring que permite la inyección automática de dependencias en el atributo customerRepository.
 Respuestas HTTP
@@ -141,11 +106,6 @@ Respuestas HTTP
 ##### Descripción #
 
 La clase ProductRepository es una interfaz de repositorio de Spring Data JPA que define métodos para realizar operaciones de consulta en la entidad Product. Proporciona métodos para buscar productos por su nombre, id, tipo, especie y nombre del producto . Esta interfaz extiende JpaRepository, lo que significa que hereda métodos para realizar operaciones CRUD básicas en la entidad Product, como guardar, eliminar y recuperar registros.
-
-##### Métodos
-- findByNombre(String nombre): Método que realiza una consulta personalizada para encontrar un cliente por su nombre. Utiliza una consulta JPQL (Java Persistence Query Language) para buscar un cliente en función de su nombre.
-- findByApellido(String apellido): Método que realiza una consulta personalizada para encontrar un cliente por su apellido. Utiliza una consulta JPQL para buscar un cliente en función de su apellido.
-- findByEmail(String email): Método que realiza una consulta personalizada para encontrar un cliente por su dirección de correo electrónico. Utiliza una consulta JPQL para buscar un cliente en función de su dirección de correo electrónico.
 
 ##### Anotaciones #
 -  @Query("SELECT c FROM Product c WHERE c.nombre = ?1"): Anotación que especifica una consulta JPQL para el método findByNombre. La consulta busca un producto cuyo nombre coincida con el parámetro proporcionado.
@@ -167,13 +127,8 @@ Esta interfaz de repositorio proporciona una capa de abstracción sobre la base 
 
 La clase ApiExceptionHandler es un controlador de manejo de excepciones (@RestControllerAdvice) que se encarga de manejar las excepciones lanzadas durante las operaciones en la API. Proporciona métodos para manejar excepciones específicas y transformarlas en respuestas HTTP estandarizadas con códigos de estado y mensajes descriptivos.
 
-##### Métodos
 
-- handleUnknownHostExceptionException(UnknownHostException ex): Método que maneja la excepción UnknownHostException cuando se produce un error de conexión. Crea una respuesta estandarizada con un mensaje de error y un código de estado 206 Partial Content.
-- handleBussinesRuleException(BusinessRuleException ex): Método que maneja la excepción BusinessRuleException. Crea una respuesta estandarizada con un mensaje de error, un código de estado 404 Not Found y un código específico de error.
-- handleDataIntegrityViolationException(DataIntegrityViolationException ex): Método que maneja la excepción DataIntegrityViolationException cuando se viola la integridad de datos. Crea una respuesta estandarizada con un mensaje de error y un código de estado 400 Bad Request.
-
-##### Anotaciones
+##### Anotaciones #
 
 - @RestControllerAdvice: Indica que la clase es un controlador de manejo de excepciones que se aplica a todos los controladores de la aplicación.
 
