@@ -17,6 +17,13 @@
 
 ##### Atributos:
 
+id (long): Identificador único del cliente (clave primaria).
+nombre (String): Nombre del producto.
+tipo (String): Tipo de producto.
+especie (String): especie de la mascota.
+
+
+
 ##### Anotaciones y Librerías #
 
 - @Entity: Indica que la clase es una entidad JPA y está mapeada a una tabla en la base de datos.
