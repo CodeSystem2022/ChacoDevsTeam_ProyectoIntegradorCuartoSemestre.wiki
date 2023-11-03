@@ -1,15 +1,14 @@
+
 # Product (Producto)
 
 <p align="center">
-    <img width="50%"  src="https://us.123rf.com/450wm/anutaberg/anutaberg1605/anutaberg160500477/57030646-tienda-de-animales-productos-y-fuentes-del-perro-productos-de-la-tienda-para-el-cuidado-del-perro.jpg?”>
-
+    <img width="70%"  src="https://us.123rf.com/450wm/anutaberg/anutaberg1605/anutaberg160500477/57030646-tienda-de-animales-productos-y-fuentes-del-perro-productos-de-la-tienda-para-el-cuidado-del-perro.jpg?">
 </p>
 
 
------
 
 
-###Objetivo: Crear la entidad necesarias para poder abstraer la entidad de un producto del ecommerce.
+### Objetivo: Crear la entidad necesarias para poder abstraer la entidad de un producto del ecommerce.
 
 #### Entities: 	
 
@@ -89,20 +88,19 @@ Esta clase proporciona un conjunto completo de endpoints para administrar client
 ##### IProductService:
 La interfaz define los métodos que deben ser implementados para realizar operaciones relacionadas con la entidad Product. Proporciona una abstracción de los servicios que se pueden realizar en un producto.  listar, obtener, modificar, agregar, eliminar, actualizar y obtener el stock de los productos. 
 ##### Métodos
-Optional<Product> findById(Long id) throws ProductException.ProductNotFoundException:
+- Optional<Product> findById(Long id) throws ProductException.ProductNotFoundException:
 Recupera un producto por su ID. lanzando una excepción de regla de negocio si el producto no existe.
-
-Optional<Product> getByNombre (String nombre) throws ProductException.ProductNotFoundException: Recupera un producto por su nombre exacto. lanzando una excepción de regla de negocio si el producto no existe.
-List<Product> findAll(): Recupera todos los productos
-getByEspecie(String especie) throws ProductException.ProductNotFoundException: Recupera los producto por su especie. lanzando una excepción de regla de negocio si la especie no existe.
-getByAnyProduct(String nombre) throws ProductException.ProductNotFoundException: Recupera un producto por su nombre. lanzando una excepción de regla de negocio si el producto no existe.
-getByTipo(String tipo) throws ProductException.ProductNotFoundException: Recupera los producto por su tipo. lanzando una excepción de regla de negocio si el tipo no existe.
-get(Long id) throws ProductException.ProductNotFoundException: Busca un producto existente, lanzando una excepción de regla de negocio si el cliente no existe.
-put(Long id, Product input) throws ProductException.ProductNotFoundException : Actualiza un producto existente, lanzando una excepción de regla de negocio si el cliente no existe.
-post(Product input): Agrega un producto nuevo.
-void delete(Long id) throws ProductException.ProductNotFoundException: Elimina un producto por su ID, lanzando una excepción de regla de negocio si el producto no existe.
-void updateStockProduct(Long productId,int quantity): Actualiza el stock de un producto por su ID, lanzando una excepción de regla de negocio si el producto no existe.
-Integer findStockProductById(Long productId): Consulta el stock de un producto por su ID, lanzando una excepción de regla de negocio si el producto no existe.
+- Optional<Product> getByNombre (String nombre) throws ProductException.ProductNotFoundException: Recupera un producto por su nombre exacto. lanzando una excepción de regla de negocio si el producto no existe.
+- List<Product> findAll(): Recupera todos los productos
+- getByEspecie(String especie) throws ProductException.ProductNotFoundException: Recupera los producto por su especie. lanzando una excepción de regla de negocio si la especie no existe.
+- getByAnyProduct(String nombre) throws ProductException.ProductNotFoundException: Recupera un producto por su nombre. lanzando una excepción de regla de negocio si el producto no existe.
+- getByTipo(String tipo) throws ProductException.ProductNotFoundException: Recupera los producto por su tipo. lanzando una excepción de regla de negocio si el tipo no existe.
+- get(Long id) throws ProductException.ProductNotFoundException: Busca un producto existente, lanzando una excepción de regla de negocio si el cliente no existe.
+- put(Long id, Product input) throws ProductException.ProductNotFoundException : Actualiza un producto existente, lanzando una excepción de regla de negocio si el cliente no existe.
+- post(Product input): Agrega un producto nuevo.
+- void delete(Long id) throws ProductException.ProductNotFoundException: Elimina un producto por su ID, lanzando una excepción de regla de negocio si el producto no existe.
+- void updateStockProduct(Long productId,int quantity): Actualiza el stock de un producto por su ID, lanzando una excepción de regla de negocio si el producto no existe.
+- Integer findStockProductById(Long productId): Consulta el stock de un producto por su ID, lanzando una excepción de regla de negocio si el producto no existe.
 
 
 
@@ -151,7 +149,8 @@ Respuestas HTTP
 
 ##### Descripción 
 
-La clase ProductRepository es una interfaz de repositorio de Spring Data JPA que define métodos para realizar operaciones de consulta en la entidad Product. Proporciona métodos para buscar productos por su nombre, id, tipo, especie y nombre del producto . Esta interfaz extiende JpaRepository, lo que significa que hereda métodos para realizar operaciones CRUD básicas en la entidad Product, como guardar, eliminar y recuperar registros.
+- La clase ProductRepository es una interfaz de repositorio de Spring Data JPA que define métodos para realizar operaciones de consulta en la entidad Product. Proporciona métodos para buscar productos por su nombre, id, tipo, especie y nombre del producto . Esta interfaz extiende JpaRepository, lo que significa que hereda métodos para realizar operaciones CRUD básicas en la entidad Product, como guardar, eliminar y recuperar registros.
+
 ##### Métodos
 - findById(long id): Implementación del método findById de la interfaz. Utiliza el repositorio para encontrar un cliente por su ID.
 - findAll(): Implementación del método findAll de la interfaz. Utiliza el repositorio para recuperar todos los productos.
@@ -187,8 +186,8 @@ Esta interfaz de repositorio proporciona una capa de abstracción sobre la base 
 
 La clase ApiExceptionHandler es un controlador de manejo de excepciones (@RestControllerAdvice) que se encarga de manejar las excepciones lanzadas durante las operaciones en la API. Proporciona métodos para manejar excepciones específicas y transformarlas en respuestas HTTP estandarizadas con códigos de estado y mensajes descriptivos.
 ##### Métodos
-handleProductNotFoundException: Crea una respuesta estandarizada con un mensaje de "Producto no encontrado", un código de estado 404 Not Found y un código específico de error
-handleInsufficientStockException: Crea una respuesta estandarizada con un mensaje de “Stock insuficiente” y un código de estado 400 Bad Request.
+- handleProductNotFoundException: Crea una respuesta estandarizada con un mensaje de "Producto no encontrado", un código de estado 404 Not Found y un código específico de error
+- handleInsufficientStockException: Crea una respuesta estandarizada con un mensaje de “Stock insuficiente” y un código de estado 400 Bad Request.
 
 
 ##### Anotaciones #
@@ -215,6 +214,6 @@ La clase ProductException es una excepción personalizada que representa errores
 ##### Métodos
 - ProductException (long id, String code, String message, HttpStatus httpStatus): Constructor que permite inicializar la excepción con un ID, un código de error, un mensaje descriptivo y un código de estado HTTP.
 - ProductNotFoundException (String code, String message, HttpStatus httpStatus): Constructor que permite inicializar la excepción con un código de error, un mensaje descriptivo y un código de estado HTTP.
-InsufficientStockException (String message,): Constructor que permite inicializar la excepción con un código de error, un mensaje descriptivo.
+-InsufficientStockException (String message,): Constructor que permite inicializar la excepción con un código de error, un mensaje descriptivo.
 
 Esta clase proporciona una forma estructurada de manejar errores específicos de negocio en la aplicación, permitiendo una mejor comunicación entre el servidor y el cliente en situaciones donde las reglas de negocio no se cumplen.
