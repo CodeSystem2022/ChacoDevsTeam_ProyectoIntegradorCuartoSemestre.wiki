@@ -214,6 +214,6 @@ La clase ProductException es una excepción personalizada que representa errores
 ##### Métodos
 - ProductException (long id, String code, String message, HttpStatus httpStatus): Constructor que permite inicializar la excepción con un ID, un código de error, un mensaje descriptivo y un código de estado HTTP.
 - ProductNotFoundException (String code, String message, HttpStatus httpStatus): Constructor que permite inicializar la excepción con un código de error, un mensaje descriptivo y un código de estado HTTP.
--InsufficientStockException (String message,): Constructor que permite inicializar la excepción con un código de error, un mensaje descriptivo.
+- InsufficientStockException (String message,): Constructor que permite inicializar la excepción con un código de error, un mensaje descriptivo.
 
 Esta clase proporciona una forma estructurada de manejar errores específicos de negocio en la aplicación, permitiendo una mejor comunicación entre el servidor y el cliente en situaciones donde las reglas de negocio no se cumplen.
