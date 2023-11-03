@@ -6,7 +6,7 @@
 </p>
 
 
-#### Objetivo: Crear la entidad necesarias para poder abstraer la entidad de un producto del ecommerce.
+### Objetivo: Crear la entidad necesarias para poder abstraer la entidad de un producto del ecommerce.
 
 #### Entities: 	
 
