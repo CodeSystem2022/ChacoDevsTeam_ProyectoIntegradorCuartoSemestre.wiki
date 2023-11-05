@@ -94,7 +94,7 @@ Configura el servidor para apuntar a tu repositorio de configuración externo (p
 
             strictHostKeyChecking: 'false'
 
-            uri: https://github.com/Renzo-Espinola/config-server-repo.git
+            uri: https://github.com/patitaspetshop/config-server-repo.git
 
           bootstrap: 'true'
 
@@ -125,7 +125,6 @@ Después de configurar el servidor, las aplicaciones pueden acceder a sus config
 
 - Production: http://localhost:8888/config-client/production
 - Development: http://localhost:8888/config-client/development
-- Testing: http://localhost:8888/config-client/testing
 
 ## Ventajas de Spring Cloud Config Server
 
