@@ -39,6 +39,46 @@ La clase Transaction representa una transacción en un sistema de gestión de tr
 - Producttransaction.
 orphanRemoval = true: Indica que las entidades Producttransaction huérfanas (sin referencia a Transaction) se eliminarán automáticamente de la base de datos.
 
+### Clase: producttransaction:
+
+La clase Producttransaction representa la entidad de un producto asociado a una transacción. Cada instancia de esta clase contiene información sobre el producto, incluyendo su identificador único, cantidad y la transacción a la que está asociado.
+
+- Atributos de la Clase
+id (long)
+
+Descripción: Identificador único de la instancia de Producttransaction.
+Anotaciones: Está marcado como @Id para indicar que es la clave primaria de la tabla en la base de datos. Además, se genera automáticamente (@GeneratedValue) por la base de datos (tipo de generación: GenerationType.AUTO).
+
+- idProducto (Long)
+
+Descripción: Identificador único del producto asociado a esta transacción.
+Anotaciones: Indica el identificador del producto en la base de datos.
+
+- cantidadProducto (Integer)
+
+Descripción: Cantidad del producto asociado a la transacción.
+Anotaciones: Indica la cantidad de este producto incluido en la transacción.
+
+- transaction (Transaction)
+
+Descripción: Transacción a la que está asociado este producto.
+Anotaciones: Está marcado como una relación @ManyToOne que indica que muchos Producttransaction pueden estar asociados con una sola Transaction. La anotación @JoinColumn especifica la columna de la base de datos que se utilizará para la asociación.
+
+- Anotaciones y Uso de Lombok
+
+@Entity
+Descripción: Indica que esta clase es una entidad que será mapeada a una tabla en la base de datos.
+@Data
+Descripción: Es una anotación de Lombok que genera automáticamente los métodos toString(), equals(), hashCode(), getter y setter para todos los campos de la clase. Esto reduce la necesidad de escribir código boilerplate.
+
+- Relación entre Clases
+
+Relación con la Clase Transaction: La clase Producttransaction tiene una relación @ManyToOne con la clase Transaction. Esto significa que múltiples instancias de Producttransaction pueden estar asociadas con una instancia de Transaction. La anotación @JoinColumn especifica la columna en la tabla Producttransaction que contiene el identificador de la transacción asociada.
+Consideraciones de Uso
+Esta clase representa un producto específico incluido en una transacción.
+La anotación @JsonIgnore en el campo transaction evita la recursión infinita al serializar objetos JSON, lo que podría ocurrir debido a la relación bidireccional entre Transaction y Producttransaction.
+Al usar Lombok con @Data, se generan automáticamente los métodos comunes necesarios para la manipulación de objetos, lo que simplifica el código y mejora la legibilidad.
+
 ## Controller
 
 ### TransactionRestController
