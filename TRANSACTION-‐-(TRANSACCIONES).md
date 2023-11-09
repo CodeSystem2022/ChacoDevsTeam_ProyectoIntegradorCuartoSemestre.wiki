@@ -74,9 +74,12 @@ Descripción: Es una anotación de Lombok que genera automáticamente los métod
 - Relación entre Clases
 
 Relación con la Clase Transaction: La clase Producttransaction tiene una relación @ManyToOne con la clase Transaction. Esto significa que múltiples instancias de Producttransaction pueden estar asociadas con una instancia de Transaction. La anotación @JoinColumn especifica la columna en la tabla Producttransaction que contiene el identificador de la transacción asociada.
-Consideraciones de Uso
+
+- Consideraciones de Uso
 Esta clase representa un producto específico incluido en una transacción.
+
 La anotación @JsonIgnore en el campo transaction evita la recursión infinita al serializar objetos JSON, lo que podría ocurrir debido a la relación bidireccional entre Transaction y Producttransaction.
+
 Al usar Lombok con @Data, se generan automáticamente los métodos comunes necesarios para la manipulación de objetos, lo que simplifica el código y mejora la legibilidad.
 
 ## Controller
